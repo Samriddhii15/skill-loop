@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Samriddhi — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0e1426; --navy2:#1a2440; --ink:#1b2236; --soft:#4a536b; --light:#8b93a7;
+    --gold:#a8854a; --gold2:#c9a86a; --gold3:#e7c98a; --line:#e6e0d3; --paper:#fff;
+    --serif:"Fraunces","Cormorant Garamond",Georgia,serif;
+    --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  @page{ size:A4; margin:0; }
+  html,body{ background:#fff; }
+  body{ font-family:var(--sans); color:var(--ink); font-size:10.2px; line-height:1.5; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  .sheet{ width:210mm; min-height:297mm; margin:0 auto; display:grid; grid-template-columns:64mm 1fr; }
+
+  /* ===== Sidebar ===== */
+  .side{ background:linear-gradient(165deg,var(--navy),#0a0e1a); color:#e9ecf3; padding:14mm 9mm; }
+  .side__avatar{
+    width:30mm;height:30mm;border-radius:50%;margin:0 auto 6mm;display:grid;place-items:center;
+    font-family:var(--serif);font-weight:700;font-size:34px;color:var(--navy);
+    background:linear-gradient(135deg,var(--gold3),var(--gold));
+    box-shadow:0 0 0 3mm rgba(201,168,106,.14);
+  }
+  .side__name{ font-family:var(--serif);font-size:23px;font-weight:600;text-align:center;letter-spacing:.3px;line-height:1.1; }
+  .side__role{ text-align:center;color:var(--gold3);font-size:9px;letter-spacing:.4px;margin:3mm 0 7mm; }
+
+  .side h3{ font-family:var(--serif);font-size:12.5px;font-weight:600;color:#fff;letter-spacing:.5px;
+    border-bottom:1px solid rgba(201,168,106,.32);padding-bottom:2mm;margin:6mm 0 3mm; display:flex;align-items:center;gap:2mm;}
+  .side h3 .ic{ color:var(--gold3); }
+  .side h3:first-of-type{ margin-top:0; }
+
+  .contact{ list-style:none; }
+  .contact li{ display:flex;gap:2.5mm;align-items:flex-start;margin-bottom:2.4mm;font-size:9px;color:#cfd5e2;word-break:break-word; }
+  .contact .ci{ color:var(--gold3);width:4mm;flex:none;text-align:center; }
+
+  .skill{ margin-bottom:2.6mm; }
+  .skill__t{ display:flex;justify-content:space-between;font-size:9px;margin-bottom:1mm;color:#dfe3ec; }
+  .skill__bar{ height:1.6mm;background:rgba(201,168,106,.18);border-radius:3px;overflow:hidden; }
+  .skill__bar i{ display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold3)); }
+
+  .taglist{ display:flex;flex-wrap:wrap;gap:1.6mm; }
+  .taglist span{ font-size:8px;padding:1mm 2.2mm;border:1px solid rgba(201,168,106,.3);border-radius:20px;color:#dfe3ec; }
+
+  .side p.small{ font-size:8.6px;color:#bcc3d3;margin-bottom:2mm; }
+  .side .cert{ font-size:8.8px;color:#dfe3ec;margin-bottom:2mm;padding-left:3.5mm;position:relative; }
+  .side .cert::before{ content:"◆";position:absolute;left:0;color:var(--gold3);font-size:6px;top:1px; }
+
+  /* ===== Main ===== */
+  .main{ padding:13mm 11mm 12mm; }
+  .main h2{ font-family:var(--serif);font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.4px;
+    display:flex;align-items:center;gap:3mm;margin:6mm 0 3mm; }
+  .main h2:first-child{ margin-top:0; }
+  .main h2::after{ content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold2),transparent); }
+
+  .tagline{ font-family:var(--serif);font-style:italic;color:var(--gold);font-size:11px;margin-bottom:3mm; }
+  .summary{ color:var(--soft);font-size:9.6px; }
+
+  .entry{ margin-bottom:3.4mm; }
+  .entry__h{ display:flex;justify-content:space-between;align-items:baseline;gap:4mm; }
+  .entry__role{ font-weight:700;font-size:10.4px;color:var(--ink); }
+  .entry__date{ font-size:8.4px;color:var(--gold);font-weight:600;white-space:nowrap;letter-spacing:.3px; }
+  .entry__org{ font-size:9px;color:var(--light);font-weight:600;margin-bottom:.6mm; }
+  .entry__d{ font-size:9.2px;color:var(--soft); }
+
+  .edu{ background:#faf8f3;border:1px solid var(--line);border-left:2.5px solid var(--gold2);border-radius:2mm;padding:3mm 3.5mm;margin-bottom:2.5mm; }
+  .edu .entry__role{ font-family:var(--serif);font-size:11.5px;font-weight:600; }
+  .edu .badge{ display:inline-block;background:linear-gradient(120deg,var(--gold),var(--gold3));color:#1b2236;font-size:8.2px;font-weight:700;
+    padding:.8mm 2.4mm;border-radius:20px;margin-top:1.6mm; }
+
+  .twocol{ display:grid;grid-template-columns:1fr 1fr;gap:0 7mm; }
+  ul.dash{ list-style:none; }
+  ul.dash li{ position:relative;padding-left:4mm;font-size:9.2px;color:var(--soft);margin-bottom:1.4mm; }
+  ul.dash li::before{ content:"›";position:absolute;left:0;color:var(--gold2);font-weight:700; }
+
+  .proj{ margin-bottom:2.6mm; }
+  .proj b{ color:var(--ink);font-size:9.6px; }
+  .proj span{ color:var(--soft);font-size:9px; }
+
+  .foot{ margin-top:6mm;border-top:1px solid var(--line);padding-top:2.5mm;font-size:8px;color:var(--light);text-align:center;letter-spacing:.5px; }
+</style>
+</head>
+<body>
+  <div class="sheet">
+
+    <!-- Sidebar -->
+    <aside class="side">
+      <div class="side__avatar">S</div>
+      <div class="side__name">Samriddhi</div>
+      <div class="side__role">Digital Marketing · Content · Leadership</div>
+
+      <h3><span class="ic">✦</span> Contact</h3>
+      <ul class="contact">
+        <li><span class="ci">📞</span> +91 70272 76118</li>
+        <li><span class="ci">✉</span> digiwahtechnosys@gmail.com</li>
+        <li><span class="ci">in</span> linkedin.com/in/ &nbsp;<i>(add)</i></li>
+        <li><span class="ci">⌖</span> Karnal, Haryana, India</li>
+      </ul>
+
+      <h3><span class="ic">✦</span> Skills</h3>
+      <div class="skill"><div class="skill__t"><span>Digital Marketing</span></div><div class="skill__bar"><i style="width:95%"></i></div></div>
+      <div class="skill"><div class="skill__t"><span>Social Media Mgmt (Instagram)</span></div><div class="skill__bar"><i style="width:95%"></i></div></div>
+      <div class="skill"><div class="skill__t"><span>Social Media Marketing (SMM)</span></div><div class="skill__bar"><i style="width:92%"></i></div></div>
+      <div class="skill"><div class="skill__t"><span>Content Creation</span></div><div class="skill__bar"><i style="width:94%"></i></div></div>
+      <div class="skill"><div class="skill__t"><span>Canva &amp; Adobe Creative Suite</span></div><div class="skill__bar"><i style="width:90%"></i></div></div>
+      <div class="skill"><div class="skill__t"><span>Power BI &amp; Data Viz</span></div><div class="skill__bar"><i style="width:85%"></i></div></div>
+      <div class="skill"><div class="skill__t"><span>Research Skills</span></div><div class="skill__bar"><i style="width:90%"></i></div></div>
+      <div class="skill"><div class="skill__t"><span>Communication &amp; Leadership</span></div><div class="skill__bar"><i style="width:95%"></i></div></div>
+
+      <h3><span class="ic">✦</span> Certifications</h3>
+      <div class="cert">Google — Digital Marketing &amp; Analytics</div>
+      <div class="cert">Digital Marketing Courses (SEO · SMM)</div>
+      <div class="cert">Canva / Adobe Creative Certifications</div>
+      <div class="cert">Leadership &amp; Management Programs</div>
+
+      <h3><span class="ic">✦</span> Tools</h3>
+      <div class="taglist">
+        <span>Meta Ads</span><span>Google Ads</span><span>GA4</span><span>Canva</span>
+        <span>Photoshop</span><span>Power BI</span><span>Excel</span><span>ChatGPT</span>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <h2>Profile</h2>
+      <p class="tagline">“Excellence through discipline, leadership through action, innovation through learning.”</p>
+      <p class="summary">
+        BBA (Honours with Research) student in Digital Marketing at Chandigarh University with a
+        <b>9.6 CGPA</b>, blending creative content and social media strategy with data-driven analytics.
+        Society leader, NEP Sarthi, and <b>World Champion Powerlifter</b> — bringing elite discipline,
+        research rigour and a future-ready command of digital marketing and AI to every team and project.
+      </p>
+
+      <h2>Education</h2>
+      <div class="edu">
+        <div class="entry__h">
+          <span class="entry__role">BBA (Hons. with Research) — Digital Marketing</span>
+          <span class="entry__date">Present</span>
+        </div>
+        <div class="entry__org">Chandigarh University · CGPA 9.6 / 10.0</div>
+        <div class="entry__d">Honours research track focused on AI-enabled digital marketing and consumer behaviour.</div>
+        <span class="badge">🥇 1st Prize — Project Expo (Departmental &amp; Cluster Level)</span>
+      </div>
+
+      <h2>Experience &amp; Positions of Responsibility</h2>
+      <div class="entry">
+        <div class="entry__h"><span class="entry__role">Secretary — Digital Marketing Society</span><span class="entry__date">Current</span></div>
+        <div class="entry__d">Lead strategy, events and team; drive campaigns, workshops and member growth.</div>
+      </div>
+      <div class="entry">
+        <div class="entry__h"><span class="entry__role">NEP Sarthi</span><span class="entry__date">Current</span></div>
+        <div class="entry__d">Champion the National Education Policy on campus — peer guidance &amp; awareness initiatives.</div>
+      </div>
+      <div class="entry">
+        <div class="entry__h"><span class="entry__role">Digital Marketing Intern</span><span class="entry__date">Add dates</span></div>
+        <div class="entry__d">Hands-on social media, content and campaign analytics experience.</div>
+      </div>
+      <div class="entry">
+        <div class="entry__h"><span class="entry__role">Event Management &amp; Volunteer Work</span><span class="entry__date">Ongoing</span></div>
+        <div class="entry__d">Planned and executed campus events end-to-end; contributed to community-service drives.</div>
+      </div>
+
+      <h2>Projects</h2>
+      <div class="twocol">
+        <div>
+          <div class="proj"><b>Digital Marketing Campaign.</b> <span>Strategy, creatives, targeting &amp; performance optimisation.</span></div>
+          <div class="proj"><b>Instagram Growth.</b> <span>Content strategy &amp; engagement-led organic growth.</span></div>
+          <div class="proj"><b>Research Project.</b> <span>Consumer behaviour &amp; AI in marketing.</span></div>
+        </div>
+        <div>
+          <div class="proj"><b>Content Portfolio.</b> <span>Brand assets in Canva &amp; Adobe.</span></div>
+          <div class="proj"><b>Power BI Analytics.</b> <span>Interactive dashboards turning data into decisions.</span></div>
+        </div>
+      </div>
+
+      <h2>Achievements &amp; Awards</h2>
+      <div class="twocol">
+        <ul class="dash">
+          <li><b>World Champion — Powerlifting</b> (add event &amp; year)</li>
+          <li>1st Prize — Project Expo (Departmental &amp; Cluster)</li>
+        </ul>
+        <ul class="dash">
+          <li>Academic merit recognitions (9.6 CGPA)</li>
+          <li>Certificates for leadership, events &amp; marketing</li>
+        </ul>
+      </div>
+
+      <div class="foot">SAMRIDDHI · DIGITAL MARKETING · LEADERSHIP · WORLD CHAMPION POWERLIFTER</div>
+    </main>
+
+  </div>
+</body>
+</html>
